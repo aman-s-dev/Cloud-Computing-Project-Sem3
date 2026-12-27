@@ -103,6 +103,7 @@ async function seedDatabase() {
       poweredOn: true,
       createdAt: now(),
     }));
+    console.log("Seeding hosts:", { dbName: db.databaseName, physicalHosts: config.physicalHosts, hostDocsCount: hostDocs.length });
     if (hostDocs.length>0){
         await hosts.insertMany(hostDocs);
     }
