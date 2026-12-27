@@ -4,6 +4,8 @@
 
 NimbusLab — Aman Shukla — 2500321530025 — Problem 1 — A simulated IaaS console for provisioning, placing, measuring and billing virtual machines.
 
+'''Hosted on Render's free tier — please allow 30–60 seconds for the initial cold start if the service is waking up.'''
+
 ## 2. System parameters
 
 Every parameter is centralized in `backend/config.js`.
@@ -57,8 +59,8 @@ Environment variables:
 
 Demo login credentials:
 
-- Tenants: `student-a`, `student-b`, or `student-c`; password `tenant`.
-- Administrator: `admin`; password `admin`.
+- Tenants: `student-a`, `student-b`, or `student-c`; password `tenantDemo@nbl#s3`.
+- Administrator: `admin`; password `admin@nimbuslab_s3`.
 
 API endpoints:
 
