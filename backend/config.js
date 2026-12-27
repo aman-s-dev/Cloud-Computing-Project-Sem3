@@ -5,7 +5,7 @@ module.exports = {
   cpuOvercommit: 1.5,
   vcpuPerHost: 24,
   defaultPlacementPolicy: "best-fit",
-  vcpuRatePerHour: 3,
+  vcpuPerHourInr: 3,
   ramGbRatePerHour: 0.5,
   images: [
     { id: "ubuntu-24-04", name: "Ubuntu 24.04 LTS" },
