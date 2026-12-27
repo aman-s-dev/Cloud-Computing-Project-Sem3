@@ -103,7 +103,9 @@ async function seedDatabase() {
       poweredOn: true,
       createdAt: now(),
     }));
-    await hosts.insertMany(hostDocs);
+    if (hostDocs.length>0){
+        await hosts.insertMany(hostDocs);
+    }
   }
   await settings.updateOne(
     { key: "placementPolicy" },
