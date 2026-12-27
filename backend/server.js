@@ -92,9 +92,10 @@ function toObjectId(id) {
 async function seedDatabase() {
   const settings = db.collection("settings");
   const hosts = db.collection("hosts");
+  const invalidHost = await hosts.findOne({ ramCapacityGb: { $in: [null, undefined] } });
   const hostCount = await hosts.countDocuments();
-  console.log("DEBUG DB:", { dbName: db.databaseName, hostCount, physicalHosts: config.physicalHosts });
-  if (hostCount === 0) {
+  if (hostCount === 0 || invalidHost) {
+    await hosts.deleteMany({});
     const hostDocs = Array.from({ length: config.physicalHosts }, (_, index) => ({
       name: `Host-${index + 1}`,
       physicalCores: config.coresPerHost,
@@ -104,9 +105,8 @@ async function seedDatabase() {
       poweredOn: true,
       createdAt: now(),
     }));
-    console.log("Seeding hosts:", { dbName: db.databaseName, physicalHosts: config.physicalHosts, hostDocsCount: hostDocs.length });
-    if (hostDocs.length>0){
-        await hosts.insertMany(hostDocs);
+    if (hostDocs.length > 0) {
+      await hosts.insertMany(hostDocs);
     }
   }
   await settings.updateOne(
