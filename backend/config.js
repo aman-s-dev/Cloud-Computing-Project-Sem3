@@ -1,7 +1,7 @@
 module.exports = {
   physicalHosts: 4,
   coresPerHost: 16,
-  ramGbPerHost: 32,
+  ramPerHostGB: 32,
   cpuOvercommit: 1.5,
   vcpuPerHost: 24,
   defaultPlacementPolicy: "best-fit",
