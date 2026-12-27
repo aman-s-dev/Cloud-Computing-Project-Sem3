@@ -93,6 +93,7 @@ async function seedDatabase() {
   const settings = db.collection("settings");
   const hosts = db.collection("hosts");
   const hostCount = await hosts.countDocuments();
+  console.log("DEBUG DB:", { dbName: db.databaseName, hostCount, physicalHosts: config.physicalHosts });
   if (hostCount === 0) {
     const hostDocs = Array.from({ length: config.physicalHosts }, (_, index) => ({
       name: `Host-${index + 1}`,
