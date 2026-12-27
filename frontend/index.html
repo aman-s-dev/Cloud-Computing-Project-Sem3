@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NimbusLab Console</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">N</div>
+        <div><strong>NimbusLab</strong><span>IaaS Console</span></div>
+      </div>
+      <nav>
+        <button class="nav-item active" data-view="overview">Overview</button>
+        <button class="nav-item" data-view="virtualMachines">Virtual machines</button>
+        <button class="nav-item admin-only" data-view="hosts">Physical hosts</button>
+        <button class="nav-item" data-view="billing">Billing</button>
+        <button class="nav-item admin-only" data-view="events">Event log</button>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="status-dot"></span>
+        <span id="healthStatus">Checking service...</span>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Cloud infrastructure</p>
+          <h1 id="pageTitle">Overview</h1>
+        </div>
+        <div class="user-area">
+          <div class="policy-control admin-only">
+            <label for="policySelect">Placement</label>
+            <select id="policySelect">
+              <option value="best-fit">Best-Fit</option>
+              <option value="first-fit">First-Fit</option>
+            </select>
+          </div>
+          <button id="logoutButton" class="secondary">Switch user</button>
+        </div>
+      </header>
+
+      <section id="overviewView" class="view">
+        <div class="metric-grid">
+          <article class="metric-card"><span>Running VMs</span><strong id="runningCount">0</strong><small id="vmScope">All machines</small></article>
+          <article class="metric-card"><span>Allocated vCPU</span><strong id="cpuCount">0</strong><small>Across running machines</small></article>
+          <article class="metric-card"><span>Allocated RAM</span><strong id="ramCount">0 GB</strong><small>Never overcommitted</small></article>
+          <article class="metric-card"><span id="costLabel">Active spend</span><strong id="costCount">₹0.00</strong><small>Based on running periods</small></article>
+        </div>
+
+        <div class="overview-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">Capacity</p><h2>Host utilisation</h2></div></div>
+            <div id="hostSummary" class="host-summary"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">Quick action</p><h2>Create virtual machine</h2></div></div>
+            <button class="primary wide" id="openCreate">Create VM</button>
+            <button class="secondary wide admin-only" id="consolidateButton">Consolidate hosts</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="virtualMachinesView" class="view hidden">
+        <div class="toolbar">
+          <div><p class="eyebrow">Compute</p><h2>Virtual machines</h2></div>
+          <button class="primary" id="openCreateFromTable">Create VM</button>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Name</th><th>Tenant</th><th>Resources</th><th>Image</th><th>Host</th><th>Status</th><th>Actions</th></tr></thead><tbody id="vmTable"></tbody></table></div>
+      </section>
+
+      <section id="hostsView" class="view hidden admin-only">
+        <div class="toolbar"><div><p class="eyebrow">Resource pool</p><h2>Physical hosts</h2></div></div>
+        <div id="hostCards" class="host-cards"></div>
+      </section>
+
+      <section id="billingView" class="view hidden">
+        <div class="toolbar"><div><p class="eyebrow">Measured service</p><h2>Billing</h2></div></div>
+        <div id="billingContent"></div>
+      </section>
+
+      <section id="eventsView" class="view hidden admin-only">
+        <div class="toolbar"><div><p class="eyebrow">Audit trail</p><h2>Event log</h2></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Time</th><th>VM</th><th>Tenant</th><th>Event</th><th>Details</th></tr></thead><tbody id="eventTable"></tbody></table></div>
+      </section>
+    </main>
+
+    <dialog id="loginDialog">
+      <form id="loginForm" method="dialog">
+        <div class="dialog-heading"><div><p class="eyebrow">NimbusLab</p><h2>Sign in</h2></div></div>
+        <label>Role
+          <select id="tenantSelect">
+            <option value="student-a">Aman Shukla (Tenant)</option>
+            <option value="student-b">Riya Sharma (Tenant)</option>
+            <option value="student-c">Arjun Singh (Tenant)</option>
+            <option value="admin">Administrator</option>
+          </select>
+        </label>
+        <label>Password<input id="passwordInput" type="password" value="tenant" required /></label>
+        <button class="primary wide" type="submit">Sign in</button>
+        <p class="hint">Demo tenant password: <code>tenant</code>. Admin password: <code>admin</code>.</p>
+      </form>
+    </dialog>
+
+    <dialog id="createDialog">
+      <form id="createForm">
+        <div class="dialog-heading"><div><p class="eyebrow">On-demand provisioning</p><h2>Create VM</h2></div><button type="button" class="icon-button" data-close="createDialog">×</button></div>
+        <label>VM name<input name="name" required placeholder="python-lab-01" /></label>
+        <label class="admin-only">Tenant
+          <select name="tenantId" id="tenantCreateSelect">
+            <option value="student-a">Aman Shukla</option>
+            <option value="student-b">Akshit Satti</option>
+            <option value="student-c">Anuj Kumar</option>
+          </select>
+        </label>
+        <div class="form-row">
+          <label>vCPU<input name="vcpu" type="number" min="1" max="24" value="2" required /></label>
+          <label>RAM (GB)<input name="ramGb" type="number" min="1" max="32" value="4" required /></label>
+        </div>
+        <label>OS image<select name="imageId" id="imageSelect"></select></label>
+        <button class="primary wide" type="submit">Place VM</button>
+      </form>
+    </dialog>
+
+    <dialog id="migrateDialog">
+      <form id="migrateForm">
+        <div class="dialog-heading"><div><p class="eyebrow">Live migration</p><h2>Move running VM</h2></div><button type="button" class="icon-button" data-close="migrateDialog">×</button></div>
+        <input type="hidden" name="vmId" />
+        <label>Target host<select name="targetHostId" id="targetHostSelect"></select></label>
+        <button class="primary wide" type="submit">Migrate VM</button>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
