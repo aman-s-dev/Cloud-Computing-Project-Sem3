@@ -120,7 +120,13 @@
           <label>vCPU<input name="vcpu" type="number" min="1" max="24" value="2" required /></label>
           <label>RAM (GB)<input name="ramGb" type="number" min="1" max="32" value="4" required /></label>
         </div>
-        <label>OS image<select name="imageId" id="imageSelect"></select></label>
+        <label>OS image<select name="imageId" id="imageSelect">
+          <option value="Ubuntu 24.04 LTS">Ubuntu 24.04 LTS</option>
+          <option value="Debian 12">Debian 12</option>
+          <option value="Alpine Linux">Alpine Linux</option>
+          <option value="Windows Server Core">Windows Server Core</option>
+        </select>
+        </label>
         <button class="primary wide" type="submit">Place VM</button>
       </form>
     </dialog>
